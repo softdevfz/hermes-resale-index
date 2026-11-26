@@ -29,6 +29,8 @@ The Black Friday file measures **advertised asks before the shopping weekend**, 
 
 Also on Hugging Face: https://huggingface.co/datasets/birkinbagstock/hermes-resale-index
 
+Cite this dataset: BirkinBagStock (2026). *Hermès Resale Index: open data* [Data set]. Zenodo. https://doi.org/10.5281/zenodo.24560208
+
 ## Live data pages
 
 The CSV is a monthly snapshot. The same data, updated daily:

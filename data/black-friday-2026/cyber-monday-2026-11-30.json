@@ -1,0 +1,303 @@
+{
+  "schema_version": 2,
+  "label": "cyber-monday-2026-11-30",
+  "as_of": "2026-11-30",
+  "captured_at": "2026-11-30T05:30:18.270184+00:00",
+  "currency": "USD",
+  "methodology": {
+    "population": "available == true; inventory.public_market_eligible and listing_style; public merchant flags; Birkin/Kelly; finite positive USD asks",
+    "merchant_gate": "Config.MERCHANTS: active and generated_pages and not regional_only; unknown sources allowed as on public routes",
+    "currency": "Normalized/display USD, including converted asks; missing currency defaults to USD as in price_history_service. FX movements can appear as drops.",
+    "n": "Priced active listing documents, not unique physical bags; cross-merchant duplicates are not removed. POA/unpriced excluded from n and price statistics; reported separately.",
+    "quantiles": "Linear interpolation at (n-1)*q (type 7); median is the ordinary sample median. Filters match widget; its nearest-index percentile estimator differs.",
+    "drop_window": "UTC calendar-day window (as_of minus days, as_of], not a rolling-hour window. Compare observed USD pairs only when the earlier day is on/after the window boundary. Append today's live ask as in price_history_service.",
+    "drop_count": "Distinct currently priced active listings with at least one observed decrease; a later increase does not erase an earlier decrease. History prices use price_history_service whole-dollar normalization.",
+    "median_drop_pct": "Per listing, largest single observed-pair decrease in the window; median of these positive percentages across listings that dropped. Not cumulative discount or net change.",
+    "drop_denominators": "pct_of_priced uses n; pct_of_comparable uses listings with at least one within-window pair. No observed drop does not establish an unchanged ask when history is incomplete.",
+    "full_window_history": "Earliest valid observed day is on/before window boundary; the latest ask is appended today. Observation gaps remain possible.",
+    "comparison": "Repeated cross-sections, not a matched-basket index or causal estimate of Black Friday; inventory composition, condition, leather and FX can change.",
+    "recorder_scope": "Baseline history was captured by a capped Birkin-only recorder. All-style capture is prepared for the November 9 deployment, not assumed already active. No-history rates are null.",
+    "material_cut": "At least 3% between successive daily observations in the window. Use positive source_price in matching source_currency on both observations, otherwise USD fallback when source metadata is missing. Conflicting/changing explicit source currencies are incomparable; no cross-currency native comparison.",
+    "material_basis": "Each listing counts once: native if any material native pair exists, otherwise USD-only. Median uses the largest native material pair when present, otherwise largest USD-only material pair. USD-only counts can still include FX; threshold is not proof of a seller promotion."
+  },
+  "events": {
+    "black_friday": "2026-11-27",
+    "cyber_monday": "2026-11-30"
+  },
+  "history_windows_days": [
+    7,
+    14
+  ],
+  "material_threshold_pct": 3.0,
+  "planned_all_style_capture_from": "2026-11-09",
+  "cohorts": {
+    "birkin_25": {
+      "style": "birkin",
+      "size": 25,
+      "n": 2372,
+      "eligible_n": 2372,
+      "unpriced_n": 0,
+      "merchant_count": 113,
+      "unknown_merchant_n": 0,
+      "median_usd": 29345.0,
+      "p25_usd": 24135.0,
+      "p75_usd": 36354.5,
+      "drops": {
+        "7": {
+          "status": "observed",
+          "material_n": 228,
+          "material_native_n": 228,
+          "material_usd_only_n": 0,
+          "pct_material_of_comparable": 9.63,
+          "median_material_drop_pct": 6.25,
+          "dropped_n": 1252,
+          "comparable_history_n": 2368,
+          "full_window_history_n": 2251,
+          "pct_of_priced": 52.78,
+          "pct_of_comparable": 52.87,
+          "median_drop_pct": 0.24
+        },
+        "14": {
+          "status": "observed",
+          "material_n": 265,
+          "material_native_n": 265,
+          "material_usd_only_n": 0,
+          "pct_material_of_comparable": 11.19,
+          "median_material_drop_pct": 5.72,
+          "dropped_n": 1396,
+          "comparable_history_n": 2368,
+          "full_window_history_n": 1971,
+          "pct_of_priced": 58.85,
+          "pct_of_comparable": 58.95,
+          "median_drop_pct": 0.41
+        }
+      }
+    },
+    "birkin_30": {
+      "style": "birkin",
+      "size": 30,
+      "n": 2336,
+      "eligible_n": 2337,
+      "unpriced_n": 1,
+      "merchant_count": 120,
+      "unknown_merchant_n": 0,
+      "median_usd": 22756.0,
+      "p25_usd": 17500.0,
+      "p75_usd": 31879.75,
+      "drops": {
+        "7": {
+          "status": "observed",
+          "material_n": 192,
+          "material_native_n": 192,
+          "material_usd_only_n": 0,
+          "pct_material_of_comparable": 8.24,
+          "median_material_drop_pct": 9.31,
+          "dropped_n": 1165,
+          "comparable_history_n": 2330,
+          "full_window_history_n": 2227,
+          "pct_of_priced": 49.87,
+          "pct_of_comparable": 50.0,
+          "median_drop_pct": 0.23
+        },
+        "14": {
+          "status": "observed",
+          "material_n": 264,
+          "material_native_n": 264,
+          "material_usd_only_n": 0,
+          "pct_material_of_comparable": 11.33,
+          "median_material_drop_pct": 7.78,
+          "dropped_n": 1281,
+          "comparable_history_n": 2331,
+          "full_window_history_n": 1938,
+          "pct_of_priced": 54.84,
+          "pct_of_comparable": 54.95,
+          "median_drop_pct": 0.4
+        }
+      }
+    },
+    "birkin_35": {
+      "style": "birkin",
+      "size": 35,
+      "n": 1335,
+      "eligible_n": 1335,
+      "unpriced_n": 0,
+      "merchant_count": 104,
+      "unknown_merchant_n": 0,
+      "median_usd": 16913.0,
+      "p25_usd": 13832.5,
+      "p75_usd": 27926.5,
+      "drops": {
+        "7": {
+          "status": "observed",
+          "material_n": 61,
+          "material_native_n": 61,
+          "material_usd_only_n": 0,
+          "pct_material_of_comparable": 4.57,
+          "median_material_drop_pct": 15.11,
+          "dropped_n": 663,
+          "comparable_history_n": 1334,
+          "full_window_history_n": 1266,
+          "pct_of_priced": 49.66,
+          "pct_of_comparable": 49.7,
+          "median_drop_pct": 0.32
+        },
+        "14": {
+          "status": "observed",
+          "material_n": 95,
+          "material_native_n": 95,
+          "material_usd_only_n": 0,
+          "pct_material_of_comparable": 7.12,
+          "median_material_drop_pct": 10.71,
+          "dropped_n": 704,
+          "comparable_history_n": 1334,
+          "full_window_history_n": 1088,
+          "pct_of_priced": 52.73,
+          "pct_of_comparable": 52.77,
+          "median_drop_pct": 0.49
+        }
+      }
+    },
+    "kelly_25": {
+      "style": "kelly",
+      "size": 25,
+      "n": 1693,
+      "eligible_n": 1693,
+      "unpriced_n": 0,
+      "merchant_count": 109,
+      "unknown_merchant_n": 0,
+      "median_usd": 26695.0,
+      "p25_usd": 21995.0,
+      "p75_usd": 31449.0,
+      "drops": {
+        "7": {
+          "status": "observed",
+          "material_n": 135,
+          "material_native_n": 135,
+          "material_usd_only_n": 0,
+          "pct_material_of_comparable": 7.99,
+          "median_material_drop_pct": 6.45,
+          "dropped_n": 977,
+          "comparable_history_n": 1689,
+          "full_window_history_n": 1605,
+          "pct_of_priced": 57.71,
+          "pct_of_comparable": 57.84,
+          "median_drop_pct": 0.24
+        },
+        "14": {
+          "status": "observed",
+          "material_n": 169,
+          "material_native_n": 169,
+          "material_usd_only_n": 0,
+          "pct_material_of_comparable": 10.01,
+          "median_material_drop_pct": 6.45,
+          "dropped_n": 1075,
+          "comparable_history_n": 1689,
+          "full_window_history_n": 1431,
+          "pct_of_priced": 63.5,
+          "pct_of_comparable": 63.65,
+          "median_drop_pct": 0.4
+        }
+      }
+    },
+    "kelly_28": {
+      "style": "kelly",
+      "size": 28,
+      "n": 1423,
+      "eligible_n": 1423,
+      "unpriced_n": 0,
+      "merchant_count": 106,
+      "unknown_merchant_n": 0,
+      "median_usd": 19653.0,
+      "p25_usd": 15629.5,
+      "p75_usd": 25480.0,
+      "drops": {
+        "7": {
+          "status": "observed",
+          "material_n": 74,
+          "material_native_n": 74,
+          "material_usd_only_n": 0,
+          "pct_material_of_comparable": 5.21,
+          "median_material_drop_pct": 8.06,
+          "dropped_n": 799,
+          "comparable_history_n": 1421,
+          "full_window_history_n": 1363,
+          "pct_of_priced": 56.15,
+          "pct_of_comparable": 56.23,
+          "median_drop_pct": 0.23
+        },
+        "14": {
+          "status": "observed",
+          "material_n": 114,
+          "material_native_n": 114,
+          "material_usd_only_n": 0,
+          "pct_material_of_comparable": 8.02,
+          "median_material_drop_pct": 7.0,
+          "dropped_n": 852,
+          "comparable_history_n": 1421,
+          "full_window_history_n": 1233,
+          "pct_of_priced": 59.87,
+          "pct_of_comparable": 59.96,
+          "median_drop_pct": 0.34
+        }
+      }
+    },
+    "all_birkin": {
+      "style": "birkin",
+      "size": null,
+      "n": 6385,
+      "eligible_n": 6386,
+      "unpriced_n": 1,
+      "merchant_count": 128,
+      "unknown_merchant_n": 0,
+      "median_usd": 24995.0,
+      "p25_usd": 17739.0,
+      "p75_usd": 33532.0,
+      "drops": {
+        "7": {
+          "status": "observed",
+          "material_n": 494,
+          "material_native_n": 494,
+          "material_usd_only_n": 0,
+          "pct_material_of_comparable": 7.75,
+          "median_material_drop_pct": 7.5,
+          "dropped_n": 3254,
+          "comparable_history_n": 6374,
+          "full_window_history_n": 6074,
+          "pct_of_priced": 50.96,
+          "pct_of_comparable": 51.05,
+          "median_drop_pct": 0.24
+        },
+        "14": {
+          "status": "observed",
+          "material_n": 645,
+          "material_native_n": 645,
+          "material_usd_only_n": 0,
+          "pct_material_of_comparable": 10.12,
+          "median_material_drop_pct": 7.21,
+          "dropped_n": 3581,
+          "comparable_history_n": 6375,
+          "full_window_history_n": 5311,
+          "pct_of_priced": 56.08,
+          "pct_of_comparable": 56.17,
+          "median_drop_pct": 0.41
+        }
+      }
+    }
+  },
+  "caveats": [
+    "Asking prices, not completed sales; not evidence of returns or a holiday discount.",
+    "Current survivors only; sold/delisted listings excluded without inferring a sale.",
+    "Coverage is observational and can miss intraday changes, coupons, checkout-only offers and unrecorded cuts.",
+    "USD conversions can move without a merchant changing the native ask.",
+    "Tax, shipping, duties and buyer-specific final costs are excluded.",
+    "Not affiliated with Hermès; no stock, authenticity or investment guarantee."
+  ],
+  "history_first_recorded_day": "20260530",
+  "publication": {
+    "article": "https://birkinbagstock.com/blog/birkin-black-friday-2026-price-tracker",
+    "publisher": "BirkinBagStock",
+    "not_affiliated_with": "Hermès",
+    "price_basis": "advertised asking prices, not completed sales"
+  },
+  "recorder_note": "All-style capture has been active since 9 Nov 2026: daily listing_prices documents went from the 5,000-listing Birkin-only cap (through 8 Nov) to 13,333 on 9 Nov. The methodology text above predates that deployment."
+}

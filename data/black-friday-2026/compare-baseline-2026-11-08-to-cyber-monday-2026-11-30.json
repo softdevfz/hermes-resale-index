@@ -1,0 +1,994 @@
+{
+  "schema_version": 2,
+  "base_label": "baseline-2026-11-08",
+  "now_label": "cyber-monday-2026-11-30",
+  "base_as_of": "2026-11-08",
+  "now_as_of": "2026-11-30",
+  "currency": "USD",
+  "methodology": {
+    "population": "available == true; inventory.public_market_eligible and listing_style; public merchant flags; Birkin/Kelly; finite positive USD asks",
+    "merchant_gate": "Config.MERCHANTS: active and generated_pages and not regional_only; unknown sources allowed as on public routes",
+    "currency": "Normalized/display USD, including converted asks; missing currency defaults to USD as in price_history_service. FX movements can appear as drops.",
+    "n": "Priced active listing documents, not unique physical bags; cross-merchant duplicates are not removed. POA/unpriced excluded from n and price statistics; reported separately.",
+    "quantiles": "Linear interpolation at (n-1)*q (type 7); median is the ordinary sample median. Filters match widget; its nearest-index percentile estimator differs.",
+    "drop_window": "UTC calendar-day window (as_of minus days, as_of], not a rolling-hour window. Compare observed USD pairs only when the earlier day is on/after the window boundary. Append today's live ask as in price_history_service.",
+    "drop_count": "Distinct currently priced active listings with at least one observed decrease; a later increase does not erase an earlier decrease. History prices use price_history_service whole-dollar normalization.",
+    "median_drop_pct": "Per listing, largest single observed-pair decrease in the window; median of these positive percentages across listings that dropped. Not cumulative discount or net change.",
+    "drop_denominators": "pct_of_priced uses n; pct_of_comparable uses listings with at least one within-window pair. No observed drop does not establish an unchanged ask when history is incomplete.",
+    "full_window_history": "Earliest valid observed day is on/before window boundary; the latest ask is appended today. Observation gaps remain possible.",
+    "comparison": "Repeated cross-sections, not a matched-basket index or causal estimate of Black Friday; inventory composition, condition, leather and FX can change.",
+    "recorder_scope": "Baseline history was captured by a capped Birkin-only recorder. All-style capture is prepared for the November 9 deployment, not assumed already active. No-history rates are null.",
+    "material_cut": "At least 3% between successive daily observations in the window. Use positive source_price in matching source_currency on both observations, otherwise USD fallback when source metadata is missing. Conflicting/changing explicit source currencies are incomparable; no cross-currency native comparison.",
+    "material_basis": "Each listing counts once: native if any material native pair exists, otherwise USD-only. Median uses the largest native material pair when present, otherwise largest USD-only material pair. USD-only counts can still include FX; threshold is not proof of a seller promotion."
+  },
+  "cohorts": {
+    "birkin_25": {
+      "median_usd": {
+        "base": 30500.0,
+        "now": 29345.0,
+        "delta": -1155.0,
+        "change_pct": -3.79
+      },
+      "p25_usd": {
+        "base": 25251.0,
+        "now": 24135.0,
+        "delta": -1116.0,
+        "change_pct": -4.42
+      },
+      "p75_usd": {
+        "base": 38066.0,
+        "now": 36354.5,
+        "delta": -1711.5,
+        "change_pct": -4.5
+      },
+      "n": {
+        "base": 2175,
+        "now": 2372,
+        "delta": 197,
+        "change_pct": 9.06
+      },
+      "merchant_count": {
+        "base": 109,
+        "now": 113,
+        "delta": 4,
+        "change_pct": 3.67
+      },
+      "drops": {
+        "7": {
+          "pct_of_priced": {
+            "base": 45.79,
+            "now": 52.78,
+            "delta_pp": 6.99
+          },
+          "pct_of_comparable": {
+            "base": 55.86,
+            "now": 52.87,
+            "delta_pp": -2.99
+          },
+          "median_drop_pct": {
+            "base": 0.42,
+            "now": 0.24,
+            "delta_pp": -0.18
+          },
+          "pct_material_of_comparable": {
+            "base": 2.8,
+            "now": 9.63,
+            "delta_pp": 6.83
+          },
+          "median_material_drop_pct": {
+            "base": 5.0,
+            "now": 6.25,
+            "delta_pp": 1.25
+          },
+          "dropped_n": {
+            "base": 996,
+            "now": 1252,
+            "delta": 256,
+            "change_pct": 25.7
+          },
+          "comparable_history_n": {
+            "base": 1783,
+            "now": 2368,
+            "delta": 585,
+            "change_pct": 32.81
+          },
+          "full_window_history_n": {
+            "base": 1749,
+            "now": 2251,
+            "delta": 502,
+            "change_pct": 28.7
+          },
+          "material_n": {
+            "base": 50,
+            "now": 228,
+            "delta": 178,
+            "change_pct": 356.0
+          },
+          "material_native_n": {
+            "base": 50,
+            "now": 228,
+            "delta": 178,
+            "change_pct": 356.0
+          },
+          "material_usd_only_n": {
+            "base": 0,
+            "now": 0,
+            "delta": 0,
+            "change_pct": null
+          }
+        },
+        "14": {
+          "pct_of_priced": {
+            "base": 47.54,
+            "now": 58.85,
+            "delta_pp": 11.31
+          },
+          "pct_of_comparable": {
+            "base": 55.62,
+            "now": 58.95,
+            "delta_pp": 3.33
+          },
+          "median_drop_pct": {
+            "base": 0.55,
+            "now": 0.41,
+            "delta_pp": -0.14
+          },
+          "pct_material_of_comparable": {
+            "base": 4.95,
+            "now": 11.19,
+            "delta_pp": 6.24
+          },
+          "median_material_drop_pct": {
+            "base": 5.26,
+            "now": 5.72,
+            "delta_pp": 0.46
+          },
+          "dropped_n": {
+            "base": 1034,
+            "now": 1396,
+            "delta": 362,
+            "change_pct": 35.01
+          },
+          "comparable_history_n": {
+            "base": 1859,
+            "now": 2368,
+            "delta": 509,
+            "change_pct": 27.38
+          },
+          "full_window_history_n": {
+            "base": 1556,
+            "now": 1971,
+            "delta": 415,
+            "change_pct": 26.67
+          },
+          "material_n": {
+            "base": 92,
+            "now": 265,
+            "delta": 173,
+            "change_pct": 188.04
+          },
+          "material_native_n": {
+            "base": 92,
+            "now": 265,
+            "delta": 173,
+            "change_pct": 188.04
+          },
+          "material_usd_only_n": {
+            "base": 0,
+            "now": 0,
+            "delta": 0,
+            "change_pct": null
+          }
+        }
+      }
+    },
+    "birkin_30": {
+      "median_usd": {
+        "base": 23445.5,
+        "now": 22756.0,
+        "delta": -689.5,
+        "change_pct": -2.94
+      },
+      "p25_usd": {
+        "base": 17835.75,
+        "now": 17500.0,
+        "delta": -335.75,
+        "change_pct": -1.88
+      },
+      "p75_usd": {
+        "base": 32000.0,
+        "now": 31879.75,
+        "delta": -120.25,
+        "change_pct": -0.38
+      },
+      "n": {
+        "base": 2252,
+        "now": 2336,
+        "delta": 84,
+        "change_pct": 3.73
+      },
+      "merchant_count": {
+        "base": 119,
+        "now": 120,
+        "delta": 1,
+        "change_pct": 0.84
+      },
+      "drops": {
+        "7": {
+          "pct_of_priced": {
+            "base": 45.74,
+            "now": 49.87,
+            "delta_pp": 4.13
+          },
+          "pct_of_comparable": {
+            "base": 54.99,
+            "now": 50.0,
+            "delta_pp": -4.99
+          },
+          "median_drop_pct": {
+            "base": 0.54,
+            "now": 0.23,
+            "delta_pp": -0.31
+          },
+          "pct_material_of_comparable": {
+            "base": 5.07,
+            "now": 8.24,
+            "delta_pp": 3.17
+          },
+          "median_material_drop_pct": {
+            "base": 5.94,
+            "now": 9.31,
+            "delta_pp": 3.37
+          },
+          "dropped_n": {
+            "base": 1030,
+            "now": 1165,
+            "delta": 135,
+            "change_pct": 13.11
+          },
+          "comparable_history_n": {
+            "base": 1873,
+            "now": 2330,
+            "delta": 457,
+            "change_pct": 24.4
+          },
+          "full_window_history_n": {
+            "base": 1795,
+            "now": 2227,
+            "delta": 432,
+            "change_pct": 24.07
+          },
+          "material_n": {
+            "base": 95,
+            "now": 192,
+            "delta": 97,
+            "change_pct": 102.11
+          },
+          "material_native_n": {
+            "base": 95,
+            "now": 192,
+            "delta": 97,
+            "change_pct": 102.11
+          },
+          "material_usd_only_n": {
+            "base": 0,
+            "now": 0,
+            "delta": 0,
+            "change_pct": null
+          }
+        },
+        "14": {
+          "pct_of_priced": {
+            "base": 47.11,
+            "now": 54.84,
+            "delta_pp": 7.73
+          },
+          "pct_of_comparable": {
+            "base": 54.49,
+            "now": 54.95,
+            "delta_pp": 0.46
+          },
+          "median_drop_pct": {
+            "base": 0.55,
+            "now": 0.4,
+            "delta_pp": -0.15
+          },
+          "pct_material_of_comparable": {
+            "base": 6.68,
+            "now": 11.33,
+            "delta_pp": 4.65
+          },
+          "median_material_drop_pct": {
+            "base": 5.91,
+            "now": 7.78,
+            "delta_pp": 1.87
+          },
+          "dropped_n": {
+            "base": 1061,
+            "now": 1281,
+            "delta": 220,
+            "change_pct": 20.74
+          },
+          "comparable_history_n": {
+            "base": 1947,
+            "now": 2331,
+            "delta": 384,
+            "change_pct": 19.72
+          },
+          "full_window_history_n": {
+            "base": 1619,
+            "now": 1938,
+            "delta": 319,
+            "change_pct": 19.7
+          },
+          "material_n": {
+            "base": 130,
+            "now": 264,
+            "delta": 134,
+            "change_pct": 103.08
+          },
+          "material_native_n": {
+            "base": 130,
+            "now": 264,
+            "delta": 134,
+            "change_pct": 103.08
+          },
+          "material_usd_only_n": {
+            "base": 0,
+            "now": 0,
+            "delta": 0,
+            "change_pct": null
+          }
+        }
+      }
+    },
+    "birkin_35": {
+      "median_usd": {
+        "base": 17237.0,
+        "now": 16913.0,
+        "delta": -324.0,
+        "change_pct": -1.88
+      },
+      "p25_usd": {
+        "base": 14001.25,
+        "now": 13832.5,
+        "delta": -168.75,
+        "change_pct": -1.21
+      },
+      "p75_usd": {
+        "base": 28000.0,
+        "now": 27926.5,
+        "delta": -73.5,
+        "change_pct": -0.26
+      },
+      "n": {
+        "base": 1250,
+        "now": 1335,
+        "delta": 85,
+        "change_pct": 6.8
+      },
+      "merchant_count": {
+        "base": 104,
+        "now": 104,
+        "delta": 0,
+        "change_pct": 0.0
+      },
+      "drops": {
+        "7": {
+          "pct_of_priced": {
+            "base": 47.36,
+            "now": 49.66,
+            "delta_pp": 2.3
+          },
+          "pct_of_comparable": {
+            "base": 58.04,
+            "now": 49.7,
+            "delta_pp": -8.34
+          },
+          "median_drop_pct": {
+            "base": 0.55,
+            "now": 0.32,
+            "delta_pp": -0.23
+          },
+          "pct_material_of_comparable": {
+            "base": 5.1,
+            "now": 4.57,
+            "delta_pp": -0.53
+          },
+          "median_material_drop_pct": {
+            "base": 6.0,
+            "now": 15.11,
+            "delta_pp": 9.11
+          },
+          "dropped_n": {
+            "base": 592,
+            "now": 663,
+            "delta": 71,
+            "change_pct": 11.99
+          },
+          "comparable_history_n": {
+            "base": 1020,
+            "now": 1334,
+            "delta": 314,
+            "change_pct": 30.78
+          },
+          "full_window_history_n": {
+            "base": 989,
+            "now": 1266,
+            "delta": 277,
+            "change_pct": 28.01
+          },
+          "material_n": {
+            "base": 52,
+            "now": 61,
+            "delta": 9,
+            "change_pct": 17.31
+          },
+          "material_native_n": {
+            "base": 52,
+            "now": 61,
+            "delta": 9,
+            "change_pct": 17.31
+          },
+          "material_usd_only_n": {
+            "base": 0,
+            "now": 0,
+            "delta": 0,
+            "change_pct": null
+          }
+        },
+        "14": {
+          "pct_of_priced": {
+            "base": 49.84,
+            "now": 52.73,
+            "delta_pp": 2.89
+          },
+          "pct_of_comparable": {
+            "base": 58.55,
+            "now": 52.77,
+            "delta_pp": -5.78
+          },
+          "median_drop_pct": {
+            "base": 0.59,
+            "now": 0.49,
+            "delta_pp": -0.1
+          },
+          "pct_material_of_comparable": {
+            "base": 6.86,
+            "now": 7.12,
+            "delta_pp": 0.26
+          },
+          "median_material_drop_pct": {
+            "base": 5.56,
+            "now": 10.71,
+            "delta_pp": 5.15
+          },
+          "dropped_n": {
+            "base": 623,
+            "now": 704,
+            "delta": 81,
+            "change_pct": 13.0
+          },
+          "comparable_history_n": {
+            "base": 1064,
+            "now": 1334,
+            "delta": 270,
+            "change_pct": 25.38
+          },
+          "full_window_history_n": {
+            "base": 854,
+            "now": 1088,
+            "delta": 234,
+            "change_pct": 27.4
+          },
+          "material_n": {
+            "base": 73,
+            "now": 95,
+            "delta": 22,
+            "change_pct": 30.14
+          },
+          "material_native_n": {
+            "base": 73,
+            "now": 95,
+            "delta": 22,
+            "change_pct": 30.14
+          },
+          "material_usd_only_n": {
+            "base": 0,
+            "now": 0,
+            "delta": 0,
+            "change_pct": null
+          }
+        }
+      }
+    },
+    "kelly_25": {
+      "median_usd": {
+        "base": 27513.0,
+        "now": 26695.0,
+        "delta": -818.0,
+        "change_pct": -2.97
+      },
+      "p25_usd": {
+        "base": 22995.0,
+        "now": 21995.0,
+        "delta": -1000.0,
+        "change_pct": -4.35
+      },
+      "p75_usd": {
+        "base": 32242.5,
+        "now": 31449.0,
+        "delta": -793.5,
+        "change_pct": -2.46
+      },
+      "n": {
+        "base": 1571,
+        "now": 1693,
+        "delta": 122,
+        "change_pct": 7.77
+      },
+      "merchant_count": {
+        "base": 103,
+        "now": 109,
+        "delta": 6,
+        "change_pct": 5.83
+      },
+      "drops": {
+        "7": {
+          "pct_of_priced": {
+            "base": null,
+            "now": 57.71,
+            "delta_pp": null
+          },
+          "pct_of_comparable": {
+            "base": null,
+            "now": 57.84,
+            "delta_pp": null
+          },
+          "median_drop_pct": {
+            "base": null,
+            "now": 0.24,
+            "delta_pp": null
+          },
+          "pct_material_of_comparable": {
+            "base": null,
+            "now": 7.99,
+            "delta_pp": null
+          },
+          "median_material_drop_pct": {
+            "base": null,
+            "now": 6.45,
+            "delta_pp": null
+          },
+          "dropped_n": {
+            "base": 0,
+            "now": 977,
+            "delta": 977,
+            "change_pct": null
+          },
+          "comparable_history_n": {
+            "base": 0,
+            "now": 1689,
+            "delta": 1689,
+            "change_pct": null
+          },
+          "full_window_history_n": {
+            "base": 0,
+            "now": 1605,
+            "delta": 1605,
+            "change_pct": null
+          },
+          "material_n": {
+            "base": 0,
+            "now": 135,
+            "delta": 135,
+            "change_pct": null
+          },
+          "material_native_n": {
+            "base": 0,
+            "now": 135,
+            "delta": 135,
+            "change_pct": null
+          },
+          "material_usd_only_n": {
+            "base": 0,
+            "now": 0,
+            "delta": 0,
+            "change_pct": null
+          }
+        },
+        "14": {
+          "pct_of_priced": {
+            "base": null,
+            "now": 63.5,
+            "delta_pp": null
+          },
+          "pct_of_comparable": {
+            "base": null,
+            "now": 63.65,
+            "delta_pp": null
+          },
+          "median_drop_pct": {
+            "base": null,
+            "now": 0.4,
+            "delta_pp": null
+          },
+          "pct_material_of_comparable": {
+            "base": null,
+            "now": 10.01,
+            "delta_pp": null
+          },
+          "median_material_drop_pct": {
+            "base": null,
+            "now": 6.45,
+            "delta_pp": null
+          },
+          "dropped_n": {
+            "base": 0,
+            "now": 1075,
+            "delta": 1075,
+            "change_pct": null
+          },
+          "comparable_history_n": {
+            "base": 0,
+            "now": 1689,
+            "delta": 1689,
+            "change_pct": null
+          },
+          "full_window_history_n": {
+            "base": 0,
+            "now": 1431,
+            "delta": 1431,
+            "change_pct": null
+          },
+          "material_n": {
+            "base": 0,
+            "now": 169,
+            "delta": 169,
+            "change_pct": null
+          },
+          "material_native_n": {
+            "base": 0,
+            "now": 169,
+            "delta": 169,
+            "change_pct": null
+          },
+          "material_usd_only_n": {
+            "base": 0,
+            "now": 0,
+            "delta": 0,
+            "change_pct": null
+          }
+        }
+      }
+    },
+    "kelly_28": {
+      "median_usd": {
+        "base": 19990.0,
+        "now": 19653.0,
+        "delta": -337.0,
+        "change_pct": -1.69
+      },
+      "p25_usd": {
+        "base": 15595.0,
+        "now": 15629.5,
+        "delta": 34.5,
+        "change_pct": 0.22
+      },
+      "p75_usd": {
+        "base": 26079.0,
+        "now": 25480.0,
+        "delta": -599.0,
+        "change_pct": -2.3
+      },
+      "n": {
+        "base": 1385,
+        "now": 1423,
+        "delta": 38,
+        "change_pct": 2.74
+      },
+      "merchant_count": {
+        "base": 105,
+        "now": 106,
+        "delta": 1,
+        "change_pct": 0.95
+      },
+      "drops": {
+        "7": {
+          "pct_of_priced": {
+            "base": null,
+            "now": 56.15,
+            "delta_pp": null
+          },
+          "pct_of_comparable": {
+            "base": null,
+            "now": 56.23,
+            "delta_pp": null
+          },
+          "median_drop_pct": {
+            "base": null,
+            "now": 0.23,
+            "delta_pp": null
+          },
+          "pct_material_of_comparable": {
+            "base": null,
+            "now": 5.21,
+            "delta_pp": null
+          },
+          "median_material_drop_pct": {
+            "base": null,
+            "now": 8.06,
+            "delta_pp": null
+          },
+          "dropped_n": {
+            "base": 0,
+            "now": 799,
+            "delta": 799,
+            "change_pct": null
+          },
+          "comparable_history_n": {
+            "base": 0,
+            "now": 1421,
+            "delta": 1421,
+            "change_pct": null
+          },
+          "full_window_history_n": {
+            "base": 0,
+            "now": 1363,
+            "delta": 1363,
+            "change_pct": null
+          },
+          "material_n": {
+            "base": 0,
+            "now": 74,
+            "delta": 74,
+            "change_pct": null
+          },
+          "material_native_n": {
+            "base": 0,
+            "now": 74,
+            "delta": 74,
+            "change_pct": null
+          },
+          "material_usd_only_n": {
+            "base": 0,
+            "now": 0,
+            "delta": 0,
+            "change_pct": null
+          }
+        },
+        "14": {
+          "pct_of_priced": {
+            "base": null,
+            "now": 59.87,
+            "delta_pp": null
+          },
+          "pct_of_comparable": {
+            "base": null,
+            "now": 59.96,
+            "delta_pp": null
+          },
+          "median_drop_pct": {
+            "base": null,
+            "now": 0.34,
+            "delta_pp": null
+          },
+          "pct_material_of_comparable": {
+            "base": null,
+            "now": 8.02,
+            "delta_pp": null
+          },
+          "median_material_drop_pct": {
+            "base": null,
+            "now": 7.0,
+            "delta_pp": null
+          },
+          "dropped_n": {
+            "base": 0,
+            "now": 852,
+            "delta": 852,
+            "change_pct": null
+          },
+          "comparable_history_n": {
+            "base": 0,
+            "now": 1421,
+            "delta": 1421,
+            "change_pct": null
+          },
+          "full_window_history_n": {
+            "base": 0,
+            "now": 1233,
+            "delta": 1233,
+            "change_pct": null
+          },
+          "material_n": {
+            "base": 0,
+            "now": 114,
+            "delta": 114,
+            "change_pct": null
+          },
+          "material_native_n": {
+            "base": 0,
+            "now": 114,
+            "delta": 114,
+            "change_pct": null
+          },
+          "material_usd_only_n": {
+            "base": 0,
+            "now": 0,
+            "delta": 0,
+            "change_pct": null
+          }
+        }
+      }
+    },
+    "all_birkin": {
+      "median_usd": {
+        "base": 25842.0,
+        "now": 24995.0,
+        "delta": -847.0,
+        "change_pct": -3.28
+      },
+      "p25_usd": {
+        "base": 18000.0,
+        "now": 17739.0,
+        "delta": -261.0,
+        "change_pct": -1.45
+      },
+      "p75_usd": {
+        "base": 34170.0,
+        "now": 33532.0,
+        "delta": -638.0,
+        "change_pct": -1.87
+      },
+      "n": {
+        "base": 6045,
+        "now": 6385,
+        "delta": 340,
+        "change_pct": 5.62
+      },
+      "merchant_count": {
+        "base": 126,
+        "now": 128,
+        "delta": 2,
+        "change_pct": 1.59
+      },
+      "drops": {
+        "7": {
+          "pct_of_priced": {
+            "base": 46.02,
+            "now": 50.96,
+            "delta_pp": 4.94
+          },
+          "pct_of_comparable": {
+            "base": 55.75,
+            "now": 51.05,
+            "delta_pp": -4.7
+          },
+          "median_drop_pct": {
+            "base": 0.54,
+            "now": 0.24,
+            "delta_pp": -0.3
+          },
+          "pct_material_of_comparable": {
+            "base": 4.07,
+            "now": 7.75,
+            "delta_pp": 3.68
+          },
+          "median_material_drop_pct": {
+            "base": 5.57,
+            "now": 7.5,
+            "delta_pp": 1.93
+          },
+          "dropped_n": {
+            "base": 2782,
+            "now": 3254,
+            "delta": 472,
+            "change_pct": 16.97
+          },
+          "comparable_history_n": {
+            "base": 4990,
+            "now": 6374,
+            "delta": 1384,
+            "change_pct": 27.74
+          },
+          "full_window_history_n": {
+            "base": 4841,
+            "now": 6074,
+            "delta": 1233,
+            "change_pct": 25.47
+          },
+          "material_n": {
+            "base": 203,
+            "now": 494,
+            "delta": 291,
+            "change_pct": 143.35
+          },
+          "material_native_n": {
+            "base": 203,
+            "now": 494,
+            "delta": 291,
+            "change_pct": 143.35
+          },
+          "material_usd_only_n": {
+            "base": 0,
+            "now": 0,
+            "delta": 0,
+            "change_pct": null
+          }
+        },
+        "14": {
+          "pct_of_priced": {
+            "base": 47.78,
+            "now": 56.08,
+            "delta_pp": 8.3
+          },
+          "pct_of_comparable": {
+            "base": 55.56,
+            "now": 56.17,
+            "delta_pp": 0.61
+          },
+          "median_drop_pct": {
+            "base": 0.55,
+            "now": 0.41,
+            "delta_pp": -0.14
+          },
+          "pct_material_of_comparable": {
+            "base": 5.85,
+            "now": 10.12,
+            "delta_pp": 4.27
+          },
+          "median_material_drop_pct": {
+            "base": 5.56,
+            "now": 7.21,
+            "delta_pp": 1.65
+          },
+          "dropped_n": {
+            "base": 2888,
+            "now": 3581,
+            "delta": 693,
+            "change_pct": 24.0
+          },
+          "comparable_history_n": {
+            "base": 5198,
+            "now": 6375,
+            "delta": 1177,
+            "change_pct": 22.64
+          },
+          "full_window_history_n": {
+            "base": 4294,
+            "now": 5311,
+            "delta": 1017,
+            "change_pct": 23.68
+          },
+          "material_n": {
+            "base": 304,
+            "now": 645,
+            "delta": 341,
+            "change_pct": 112.17
+          },
+          "material_native_n": {
+            "base": 304,
+            "now": 645,
+            "delta": 341,
+            "change_pct": 112.17
+          },
+          "material_usd_only_n": {
+            "base": 0,
+            "now": 0,
+            "delta": 0,
+            "change_pct": null
+          }
+        }
+      }
+    }
+  },
+  "caveat": "Cross-sectional change, not same-bag performance or causal Black Friday effect. Drop windows are relative to each snapshot date; they do not cover the entire baseline-to-now interval.",
+  "publication": {
+    "article": "https://birkinbagstock.com/blog/birkin-black-friday-2026-price-tracker",
+    "publisher": "BirkinBagStock",
+    "not_affiliated_with": "Hermès",
+    "price_basis": "advertised asking prices, not completed sales"
+  },
+  "recorder_note": "All-style capture has been active since 9 Nov 2026: daily listing_prices documents went from the 5,000-listing Birkin-only cap (through 8 Nov) to 13,333 on 9 Nov. The methodology text above predates that deployment."
+}
